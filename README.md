@@ -39,6 +39,8 @@ This script will:
 
 ## Claude Code Configuration
 
+Disabled by default since Claude Code was uninstalled — run `ENABLE_CLAUDE=1 bash makesymlinks.sh` to (re)install the wiring, and export `ENABLE_CLAUDE=1` in a shell to load the Vertex environment.
+
 The Claude configuration is handled separately to preserve your local runtime data:
 
 * **Symlinked files**: CLAUDE.md, settings.json, statusline-command.sh, .gitignore

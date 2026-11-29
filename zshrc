@@ -130,4 +130,5 @@ export PATH="$HOME/.local/bin:$PATH"
 
 # opencode
 export PATH=$HOME/.opencode/bin:$PATH
-[ -f "$HOME/.config/claude-code-vertex/env.sh" ] && . "$HOME/.config/claude-code-vertex/env.sh"
+# Claude Code (Vertex) env — opt-in only
+[ "${ENABLE_CLAUDE:-}" = "1" ] && [ -f "$HOME/.config/claude-code-vertex/env.sh" ] && . "$HOME/.config/claude-code-vertex/env.sh"

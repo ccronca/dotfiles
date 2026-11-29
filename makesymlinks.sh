@@ -51,8 +51,12 @@ done
 echo "Vim plugins management complete!"
 
 echo ""
-echo "Setting up Claude configuration..."
-bash "$dir/setup_claude_config.sh"
+if [ "${ENABLE_CLAUDE:-}" = "1" ]; then
+    echo "Setting up Claude configuration..."
+    bash "$dir/setup_claude_config.sh"
+else
+    echo "Skipping Claude configuration (disabled; ENABLE_CLAUDE=1 to set up)"
+fi
 
 echo ""
 echo "Setting up Gemini configuration..."
