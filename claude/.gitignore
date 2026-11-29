@@ -40,6 +40,10 @@ plugins/blocklist.json
 !skills/
 !skills/*/
 !skills/*/**
+# skills/* without slash so the per-skill symlinks into opencode/skills track
+!skills/*
+# But software-security is a machine-local symlink into an external repo checkout
+skills/software-security
 # But ignore node_modules in skills
 skills/*/node_modules/
 
