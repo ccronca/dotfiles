@@ -1,5 +1,6 @@
 ---
 description: Create a git worktree in a peer directory
+argument-hint: branch-name
 ---
 
 Create a git worktree in a peer directory.

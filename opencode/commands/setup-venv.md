@@ -1,5 +1,6 @@
 ---
 description: "Create Python virtual environment, install dependencies, and provide activation command"
+allowed-tools: Bash, Read, Glob
 ---
 
 # Task

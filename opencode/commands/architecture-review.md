@@ -1,5 +1,6 @@
 ---
 description: "Analyze and explain architectural patterns, design patterns, and structural decisions in the codebase"
+allowed-tools: Glob, Grep, Read, Task
 ---
 
 # Architectural Analysis and Pattern Review

@@ -17,6 +17,8 @@
 # Allow commands directory and its contents
 !commands/
 !commands/*
+# But standup is a machine-local symlink into the private dotfiles repo
+commands/standup.md
 
 # Allow hooks directory and its contents
 !hooks/

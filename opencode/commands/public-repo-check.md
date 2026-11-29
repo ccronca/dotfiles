@@ -1,5 +1,6 @@
 ---
 description: "Scan a public repository for sensitive or internal information before pushing. Checks staged changes and all tracked files for internal hostnames, usernames, repo paths, API keys, local paths, and internal IDs."
+allowed-tools: Bash(git remote get-url *), Bash(git log *), Bash(git diff *), Bash(git ls-files *), Bash(whoami), Grep, Read
 ---
 
 # Public Repository Safety Check
