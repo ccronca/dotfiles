@@ -82,24 +82,15 @@ The repository includes user-level MCP configuration in `mcp.json` (symlinked to
 
 **Note:** Due to a bug in mcp-obsidian (see [PR #89](https://github.com/MarkusPfundstein/mcp-obsidian/pull/89)), only one vault can be configured at a time.
 
-To use the MCP server:
+To use the MCP server, add your Obsidian API key as an encrypted credential —
+it is decrypted into the tmpfs cache at login and exported to every shell
+(see "systemd user services" below):
 
-1. Copy the example environment file:
-   ```bash
-   cp .env.example .env
-   ```
+```bash
+printf '%s' 'your_actual_key' | systemd-creds encrypt --user - ~/.config/creds.d/OBSIDIAN_MYJOURNAL_API_KEY.cred
+```
 
-2. Edit `.env` and add your Obsidian API key:
-   ```bash
-   OBSIDIAN_MYJOURNAL_API_KEY=your_actual_key
-   ```
-
-3. Source the environment variables before running your MCP client:
-   ```bash
-   source .env
-   ```
-
-The MCP server will be available when your MCP client runs.
+Non-secret configuration (vault path, URLs) lives in `~/.env` — see `.env.example`.
 
 ## Google Calendar Integration
 
