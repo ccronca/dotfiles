@@ -120,15 +120,8 @@ unset _creds_cache _creds_stamp _creds_now
 # aliases
 [[ -f ~/.aliases ]] && source ~/.aliases
 
-# https://github.com/anthropics/claude-code/issues/2407#issuecomment-3013345884
-claude() {
-  SHELL=/bin/bash command claude "$@"
-}
-
 # Added by codebase-memory-mcp install
 export PATH="$HOME/.local/bin:$PATH"
 
 # opencode
 export PATH=$HOME/.opencode/bin:$PATH
-# Claude Code (Vertex) env — opt-in only
-[ "${ENABLE_CLAUDE:-}" = "1" ] && [ -f "$HOME/.config/claude-code-vertex/env.sh" ] && . "$HOME/.config/claude-code-vertex/env.sh"

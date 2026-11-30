@@ -1,1 +1,0 @@
-../../opencode/commands/jira-journal.md

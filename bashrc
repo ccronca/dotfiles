@@ -50,5 +50,3 @@ fi
 unset rc
 
 [[ -f ~/.bashrc.local ]] && source ~/.bashrc.local
-# Claude Code (Vertex) env — opt-in only
-[ "${ENABLE_CLAUDE:-}" = "1" ] && [ -f "$HOME/.config/claude-code-vertex/env.sh" ] && . "$HOME/.config/claude-code-vertex/env.sh"

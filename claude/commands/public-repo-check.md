@@ -1,1 +1,0 @@
-../../opencode/commands/public-repo-check.md

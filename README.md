@@ -23,8 +23,6 @@ This script will:
 * Create symlinks from your home directory to the dotfiles repository
 * Set up vim directories (backups, swaps, undo)
 * Install and update vim plugins (CtrlP, Tagbar)
-* Configure Claude Code settings (symlinks config files while preserving runtime data)
-* Configure Gemini settings (symlinks config files)
 * Configure OpenCode settings (symlinks config files and commands)
 
 ## What's Included
@@ -33,25 +31,8 @@ This script will:
 * **Git**: gitconfig, gitconfig-github, gitignore — the default git identity is the GitHub one; `includeIf` picks `gitconfig-github` for `~/repositories/github/` and a work config (kept in a private repo) for `~/repositories/gitlab/`
 * **Vim**: vimrc, ctags configuration
 * **Tmux**: tmux.conf
-* **Claude Code**: settings, commands, skills, agents, hooks
 * **OpenCode**: settings, commands, agent instructions
 * **MCP Servers**: User-level MCP configuration (mcp.json → ~/.mcp.json) for Obsidian vaults
-
-## Claude Code Configuration
-
-Disabled by default since Claude Code was uninstalled — run `ENABLE_CLAUDE=1 bash makesymlinks.sh` to (re)install the wiring, and export `ENABLE_CLAUDE=1` in a shell to load the Vertex environment.
-
-The Claude configuration is handled separately to preserve your local runtime data:
-
-* **Symlinked files**: CLAUDE.md, settings.json, statusline-command.sh, .gitignore
-* **Symlinked directories**: agents/, commands/, hooks/, skills/
-* **Local files preserved**: CLAUDE.local.md, history.jsonl, debug/, file-history/, session-env/, plugins/ (runtime state, gitignored)
-
-To manually update Claude configuration only:
-
-```bash
-./setup_claude_config.sh
-```
 
 ## OpenCode Configuration
 
@@ -95,18 +76,6 @@ systemctl --user restart dotfiles-secrets.service   # or just open a new shell
 
 **rotate-gitlab-token.timer** rotates the GitLab personal access token every 5 days (re-encrypting it into `creds.d` and refreshing the cache). On failure the script sends a critical desktop notification and the unit retries every 30 minutes, bounded to 8 attempts per 6h window.
 
-## Gemini Configuration
-
-The Gemini configuration is handled separately:
-
-* **Symlinked files**: settings.json
-
-To manually update Gemini configuration only:
-
-```bash
-./setup_gemini_config.sh
-```
-
 ## MCP Server Configuration
 
 The repository includes user-level MCP configuration in `mcp.json` (symlinked to `~/.mcp.json`) for Obsidian vault integration.
@@ -125,12 +94,12 @@ To use the MCP server:
    OBSIDIAN_MYJOURNAL_API_KEY=your_actual_key
    ```
 
-3. Source the environment variables before running Claude Code:
+3. Source the environment variables before running your MCP client:
    ```bash
    source .env
    ```
 
-The MCP server will be available when Claude Code runs.
+The MCP server will be available when your MCP client runs.
 
 ## Google Calendar Integration
 
@@ -207,3 +176,5 @@ This feature helps you learn English by showing concrete examples of improvement
 ## Manual Setup
 
 If you prefer to set up components individually, you can run scripts separately or manually symlink specific files.
+
+To remove the Claude Code and Gemini CLI setup from a machine, run `./uninstall_claude_gemini.sh`.
