@@ -8,6 +8,11 @@ alias cachi2='podman run --rm -ti -v "$PWD:$PWD:z" -w "$PWD" quay.io/konflux-ci/
 alias path='echo $PATH | tr -s ":" "\n"'
 
 
+# Why is a pod in error? Usage: podwhy <pod> [extra oc args, e.g. -n <namespace>]
+podwhy() {
+  oc get pod "$@" -o json | jq '.status | {phase, reason, message, containers: [.containerStatuses[] | {name, ready, restartCount, state, lastState}]}'
+}
+
 # Include custom aliases
 if [[ -f ~/.aliases.local ]]; then
   source ~/.aliases.local
