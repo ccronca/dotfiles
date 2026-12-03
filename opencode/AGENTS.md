@@ -73,6 +73,16 @@ glab ci view                             # pipeline details
 - Reopen a resolved thread: `PUT .../discussions/<discussion_id>?resolved=false`.
 - Delete a stray note: `DELETE .../notes/<note_id>`.
 
+## Posting on My Behalf — Review First
+
+**Never post anything to a MR, PR, issue, or ticket without showing me the exact text first and getting my OK.** This covers review findings, comments, thread replies, and descriptions. Draft it in chat, I review, then post only what I approved. "Review this MR" means show me the findings — it does not mean post them.
+
+## MR Review Comments — Threads, Not Summaries
+
+**Post review findings as threads anchored on the file and line they concern — not as one summary report in the general discussion.** Each finding gets its own thread so it can be discussed and resolved on its own.
+
+When answering a Fullsend review: reply to every thread it opened, and also reply to the summary it posted in the general discussion. Nothing left unanswered.
+
 <!-- CODEGRAPH_START -->
 ## CodeGraph
 
