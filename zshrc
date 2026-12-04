@@ -69,6 +69,9 @@ plugins=(colorize common-aliases dnf gcloud git kubectl oc sudo tmux z)
 
 source $ZSH/oh-my-zsh.sh
 
+# Fish-like suggestions from history (dnf install zsh-autosuggestions)
+[[ -f /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]] && source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+
 # Preferred editor for local and remote sessions
 if [[ -n $SSH_CONNECTION ]]; then
   export EDITOR='vim'
@@ -125,3 +128,12 @@ export PATH="$HOME/.local/bin:$PATH"
 
 # opencode
 export PATH=$HOME/.opencode/bin:$PATH
+
+# fzf key bindings: Ctrl-R history, Ctrl-T files, Alt-C cd (dnf install fzf)
+[[ -f /usr/share/fzf/shell/key-bindings.zsh ]] && source /usr/share/fzf/shell/key-bindings.zsh
+
+# Must be sourced last — it wraps the widgets defined above (dnf install zsh-syntax-highlighting)
+[[ -f /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] && source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+# One random shortcut per new shell (remove this line to stop)
+tip

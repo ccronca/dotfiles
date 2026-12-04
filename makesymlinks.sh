@@ -57,3 +57,7 @@ bash "$dir/setup_opencode_config.sh"
 echo ""
 echo "Setting up systemd user services..."
 bash "$dir/setup_systemd_config.sh"
+
+echo ""
+echo "Setting up GNOME settings..."
+bash "$dir/setup_gnome_settings.sh"

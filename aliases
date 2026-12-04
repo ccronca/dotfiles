@@ -13,6 +13,10 @@ podwhy() {
   oc get pod "$@" -o json | jq '.status | {phase, reason, message, containers: [.containerStatuses[] | {name, ready, restartCount, state, lastState}]}'
 }
 
+# Cheatsheet: `cheat [area]` lists shortcuts, `tip [area]` shows one random one.
+cheat() { grep '^- ' ~/dotfiles/docs/cheatsheet.md | grep -iF -- "${1:+[$1]}" | sed 's/^- //; s/`//g'; }
+tip() { cheat "$@" | shuf -n1; }
+
 # Include custom aliases
 if [[ -f ~/.aliases.local ]]; then
   source ~/.aliases.local

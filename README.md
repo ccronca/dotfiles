@@ -76,6 +76,25 @@ systemctl --user restart dotfiles-secrets.service   # or just open a new shell
 
 **rotate-gitlab-token.timer** rotates the GitLab personal access token every 5 days (re-encrypting it into `creds.d` and refreshing the cache). On failure the script sends a critical desktop notification and the unit retries every 30 minutes, bounded to 8 attempts per 6h window.
 
+## GNOME Settings
+
+`setup_gnome_settings.sh` re-applies GNOME settings that distro upgrades reset to new defaults. Currently: middle-click paste (`org.gnome.desktop.interface gtk-enable-primary-paste`, disabled by default since GNOME 50 / Fedora 45 — [GNOME MR !119](https://gitlab.gnome.org/GNOME/gsettings-desktop-schemas/-/merge_requests/119)), Alt+Tab per-window switching, hot corners off, and dark mode.
+
+To apply manually:
+
+```bash
+./setup_gnome_settings.sh
+```
+
+## Cheatsheet
+
+`docs/cheatsheet.md` lists shortcuts for GNOME, fzf, zsh, git, tmux, vim, OpenCode and `oc`. Each line is tagged `[area]`.
+
+* `cheat` — list everything. `cheat vim` — one area.
+* `tip` — one random shortcut. `tip tmux` — one from an area. One shows up in every new zsh shell.
+
+Add a shortcut by adding a `- [area] ...` line to the file.
+
 ## MCP Server Configuration
 
 The repository includes user-level MCP configuration in `mcp.json` (symlinked to `~/.mcp.json`) for Obsidian vault integration.

@@ -19,6 +19,12 @@
 	cherry-pick = cherry-pick -S
 [rebase]
 	autosquash = true
+[rerere]
+	enabled = true
+[push]
+	autoSetupRemote = true
+[fetch]
+	prune = true
 [include]
 	path = ~/.gitconfig.local
 [diff]
