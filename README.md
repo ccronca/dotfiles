@@ -95,6 +95,10 @@ To apply manually:
 
 Add a shortcut by adding a `- [area] ...` line to the file.
 
+## Workarounds
+
+`docs/workarounds.md` tracks machine-local workarounds that need undoing later (e.g. the Chrome WebGL flags) and system changes that live outside this repo. Review it after each Fedora upgrade.
+
 ## MCP Server Configuration
 
 The repository includes user-level MCP configuration in `mcp.json` (symlinked to `~/.mcp.json`) for Obsidian vault integration.
