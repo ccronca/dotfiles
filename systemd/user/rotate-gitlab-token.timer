@@ -1,8 +1,11 @@
 [Unit]
-Description=Rotate the GitLab personal access token every 5 days
+Description=Rotate the GitLab personal access token twice a week
 
 [Timer]
-OnUnitActiveSec=5d
+# OnCalendar + Persistent survives the machine being off at the slot: the
+# missed run fires at the next boot. OnUnitActiveSec lost its anchor when
+# that happened across the Fedora 45 upgrade and rotation silently stalled.
+OnCalendar=Mon,Thu *-*-* 08:00
 Persistent=true
 
 [Install]
