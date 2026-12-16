@@ -18,6 +18,15 @@ This voice applies to ALL written output that represents the user: comments, tic
 
 ---
 
+## Commit Attribution — Your Own Model Identity
+
+**The `Co-Authored-By` trailer must name the model that actually wrote the code.** Never copy a co-author line from existing commits in the repo — earlier commits may come from a different model, and the wrong attribution is permanent once merged.
+
+- Before your first commit in a session, take your model name and provider from your own system configuration, not the pattern in the repo's history.
+- Example: a GLM-5.3 agent signs `Co-Authored-By: GLM-5.3 <noreply@z.ai>`, regardless of what previous commits say.
+
+---
+
 ## External Service CLIs
 
 Use CLIs for Jira, GitHub, GitLab interactions. Never ask user to fetch ticket/PR/issue info manually.
