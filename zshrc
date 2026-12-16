@@ -117,6 +117,21 @@ else
 fi
 unset _creds_cache _creds_stamp _creds_now
 
+# redhat-appstudio enforces SAML SSO, so the gh OAuth login (keyring) gets 403
+# on it. Route gh calls that touch the org through a dedicated PAT (GH_TOKEN
+# beats the keyring token); everything else keeps the built-in OAuth login.
+# Create/rotate the PAT:
+#   read -rs p; printf '%s' "$p" | systemd-creds encrypt --user - ~/.config/creds.d/GH_REDHAT_APPSTUDIO_PAT.cred; unset p
+gh() {
+  [[ -n $GH_REDHAT_APPSTUDIO_PAT ]] || { command gh "$@"; return; }
+  local args="$*"
+  if [[ "${(L)args}" == *redhat-appstudio* || "${(L)$(git remote -v 2>/dev/null)}" == *redhat-appstudio* ]]; then
+    GH_TOKEN=$GH_REDHAT_APPSTUDIO_PAT command gh "$@"
+  else
+    command gh "$@"
+  fi
+}
+
 # Local config (for shell-specific configurations)
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
 
