@@ -54,6 +54,10 @@ sed 's/^: [0-9]*:[0-9]*;//' ~/.zsh_history | awk '{print $1}' | sort | uniq -c |
 - [shell] `Esc Esc` — put `sudo` in front of the current command (sudo plugin)
 - [shell] `z name` — jump to a directory you visited before (z plugin)
 - [shell] `mcd dir` — mkdir and cd into it (my function)
+- [shell] `cat file` — colored, with line numbers (bat)
+- [shell] `bat -pp file` — plain colors, no line numbers
+- [shell] `bat -l yaml file` — force the syntax language
+- [shell] `man cmd` — colored man pages (bat as MANPAGER)
 
 ## Git
 

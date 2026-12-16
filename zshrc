@@ -147,6 +147,12 @@ export PATH=$HOME/.opencode/bin:$PATH
 # fzf key bindings: Ctrl-R history, Ctrl-T files, Alt-C cd (dnf install fzf)
 [[ -f /usr/share/fzf/shell/key-bindings.zsh ]] && source /usr/share/fzf/shell/key-bindings.zsh
 
+# Colorized cat and man pages (dnf install bat)
+if command -v bat >/dev/null; then
+  alias cat='bat --paging=never'
+  export MANPAGER="sh -c 'col -bx | bat -l man -p'"
+fi
+
 # Must be sourced last — it wraps the widgets defined above (dnf install zsh-syntax-highlighting)
 [[ -f /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] && source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
