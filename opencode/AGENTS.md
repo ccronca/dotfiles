@@ -8,6 +8,8 @@ When drafting any user-facing text — MR/PR descriptions, Jira ticket descripti
 * **Structure:** Bullet points over paragraphs. State the point first, then explain if needed.
 * **No filler:** Skip phrases like "it is worth noting that", "as mentioned above", "in order to". Just say the thing.
 * **Words to avoid:** leverage, utilize, facilitate, comprehensive, robust, streamline, granular, holistic.
+* **Slack drafts:** Write them the way a person talks to colleagues, not like a report. First person ("I", "we"), contractions, short natural sentences. No report labels ("What we saw:", "Context:", "Summary:"), no bold section headers, no "Three questions:" scaffolding. Put a link inline where it fits ("here's what I checked: <link>"). Use a short list only when there are several separate questions, and write each one as a normal sentence. Keep numbers out unless asked. Go straight to the point: include only what the reader needs to answer, and leave out side facts that could confuse them. More detail can follow if they ask.
+* **No dashes as punctuation:** Do not use an em dash ("—"), an en dash ("–") or a spaced hyphen (" - ") in text that represents me. Use a comma, a period, a colon or parentheses instead. Hyphens inside words, commands, IDs and URLs are fine.
 * **Style examples:**
   - "This facilitates a more granular control of the deployment pipeline" → "This gives us more control over deployments."
   - "It is worth noting that the current implementation does not handle edge cases" → "This does not handle edge cases yet."
